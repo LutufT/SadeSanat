@@ -124,10 +124,11 @@ h3 { font-size: 1.25rem; }
 
 /* About */
 .about { display: grid; grid-template-columns: .9fr 1.1fr; gap: 4rem; align-items: center; }
-.about-art { aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius); background:
-  radial-gradient(circle at 30% 75%, var(--accent-pale) 0 18%, transparent 19%),
-  radial-gradient(circle at 70% 35%, var(--accent-soft) 0 22%, transparent 23%),
-  linear-gradient(170deg, #f7ecd2, var(--accent)); }
+.about-art { aspect-ratio: 4 / 3; border-radius: var(--radius); background-color: var(--bg-alt);
+  /* Fotoğrafın sadece atölye kısmını gösterir (alttaki masa ve bilgisayar dışarıda kalır) */
+  background-image: url("../images/atolye/atolye-1.jpg");
+  background-size: 138.4% auto; background-position: 100% 14.7%; background-repeat: no-repeat;
+  box-shadow: 0 20px 40px -24px rgba(46, 23, 21, .45); }
 .about h2 { margin-bottom: 1.2rem; }
 .about p { color: var(--text); margin-bottom: 1rem; max-width: 34rem; }
 .stats { list-style: none; display: flex; gap: 2.5rem; margin-top: 2rem; }
@@ -195,7 +196,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .hero-inner, .about, .contact { grid-template-columns: 1fr; }
   .hero-art { max-width: 300px; order: -1; }
   .about { gap: 2rem; }
-  .about-art { max-width: 340px; }
+  .about-art { max-width: 520px; width: 100%; }
 }
 @media (max-width: 640px) {
   .workshop { grid-template-columns: 64px 1fr; gap: 1rem; padding: 1.1rem; }
