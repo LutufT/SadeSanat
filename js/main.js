@@ -27,7 +27,9 @@
     const seats = past ? "" : full
       ? `<span class="seats full">Kontenjan dolu</span>`
       : `<span class="seats ${low ? "low" : ""}">${low ? "Son " : ""}${w.kalan} yer</span>`;
-    const btn = past ? "" : full
+    const btn = past ? "" : AYARLAR.hazirlik
+      ? `<button class="btn btn-ghost" disabled>Çok yakında</button>`
+      : full
       ? `<button class="btn btn-ghost" data-waitlist="${w.id}">Bekleme listesi</button>`
       : `<button class="btn btn-primary" data-signup="${w.id}">Kayıt ol</button>`;
     return `
@@ -131,7 +133,9 @@
             <p>${esc(p.aciklama)}</p>
             <div class="product-foot">
               <span class="price">${money(p.fiyat)}</span>
-              <button class="btn btn-primary add-btn" data-add="${p.id}" ${out ? "disabled" : ""}>${out ? "Tükendi" : "Sepete ekle"}</button>
+              ${AYARLAR.hazirlik
+                ? `<button class="btn btn-ghost add-btn" disabled>Çok yakında</button>`
+                : `<button class="btn btn-primary add-btn" data-add="${p.id}" ${out ? "disabled" : ""}>${out ? "Tükendi" : "Sepete ekle"}</button>`}
             </div>
           </div>
         </article>`;
@@ -241,6 +245,15 @@
     e.target.reset();
     console.info("Bülten kaydı:", email);
   });
+
+  if (AYARLAR.hazirlik) {
+    const bar = document.createElement("div");
+    bar.className = "notice-bar";
+    bar.textContent = AYARLAR.hazirlikMetni;
+    document.body.prepend(bar);
+    $("#cartOpen").hidden = true;
+    cart = {}; save();
+  }
 
   $("#contactAddress").textContent = AYARLAR.adres;
   $("#contactLinks").innerHTML = `

@@ -42,6 +42,10 @@ h3 { font-size: 1.25rem; }
 .icon-btn { background: none; border: none; font-size: 1.1rem; padding: .4rem; color: var(--muted); }
 .icon-btn:hover { color: var(--ink); }
 
+/* Hazırlık şeridi */
+.notice-bar { background: var(--accent); color: var(--bg); text-align: center; font-size: .85rem; padding: .55rem 1rem; }
+.cart-btn[hidden] { display: none; }
+
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: rgba(255, 248, 229, .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; }
