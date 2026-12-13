@@ -226,7 +226,7 @@ const URUNLER = [
     ozet: "Kurdele gibi kıvrılan şamdan mumu, 5 renk.",
     hikaye: "Bir kurdele gibi kendi etrafında dönen ince bir mum. Yandıkça kıvrımları ayrı bir güzellik kazanır.",
     icerik: { "Renkler": "Sarı, kahverengi, bordo, yeşil, siyah — renginizi sipariş verirken belirtin", "Not": "Şamdan ürüne dahil değildir. El yapımıdır; her mum küçük farklılıklar taşır." } },
-  { id: "k1", kategori: "Kalıp Mumlar", tur: "Kalıp Mum", isim: "Çam Ağacı", fiyat: null, stok: 5, oneCikan: true,
+  { id: "k1", kategori: "Kalıp Mumlar", tur: "Kalıp Mum", isim: "Çam Ağacı", fiyat: 499, stok: 5, oneCikan: true,
     gorsel: "images/urunler/mumlar/kalip-cam-agaci.jpg",
     ozet: "Katmanlı, kıvrımlı çam ağacı mumu; 5 renk.",
     hikaye: "Kat kat kıvrımlarla yükselen küçük bir çam ağacı. Yılbaşı sofrasında, rafta ya da bir hediye paketinin yanında kışın sıcaklığını taşır.",
