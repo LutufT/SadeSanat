@@ -247,6 +247,7 @@ const URUNLER = [
     icerik: { "Renkler": "Beyaz, bordo, yeşil, adaçayı, sarı — renginizi sipariş verirken belirtin", "Not": "El yapımıdır; her mum küçük farklılıklar taşır." } },
   { id: "k4", kategori: "Kalıp Mumlar", tur: "Kalıp Mum", isim: "Kemer", fiyat: 499, stok: 5, oneCikan: true,
     gorsel: "images/urunler/mumlar/kalip-kemer-sari.jpg",
+    galeri: ["images/urunler/mumlar/kalip-kemer-sari.jpg", "images/urunler/mumlar/kalip-kemer.jpg"],
     ozet: "İç içe kemer çizgili, gökkuşağı biçiminde mum; 5 renk.",
     hikaye: "İç içe geçmiş yumuşak kemerlerden oluşan, küçük bir gökkuşağını andıran mum. Rafa, kitapların yanına ya da çalışma masasına neşeli bir renk katar.",
     icerik: { "Renkler": "Beyaz, bordo, yeşil, adaçayı, sarı — renginizi sipariş verirken belirtin", "Not": "El yapımıdır; her mum küçük farklılıklar taşır." } },
