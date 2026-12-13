@@ -222,7 +222,7 @@ const URUNLER = [
     hikaye: "Üst üste dizilmiş küreler, ışığı her birinde ayrı yakalar. Masaya neşeli ve modern bir dokunuş.",
     icerik: { "Renkler": "Sarı, kahverengi, bordo, yeşil, siyah — renginizi sipariş verirken belirtin", "Not": "Şamdan ürüne dahil değildir. El yapımıdır; her mum küçük farklılıklar taşır." } },
   { id: "s3", kategori: "Şamdan Mumlar", tur: "Şamdan Mumu", isim: "Burgulu", fiyat: 499, stok: 5, oneCikan: true,
-    gorsel: "images/urunler/mumlar/kalip-sari-burgulu.jpg",
+    gorsel: "images/urunler/mumlar/samdan-burgulu.jpg",
     ozet: "Kurdele gibi kıvrılan şamdan mumu, 5 renk.",
     hikaye: "Bir kurdele gibi kendi etrafında dönen ince bir mum. Yandıkça kıvrımları ayrı bir güzellik kazanır.",
     icerik: { "Renkler": "Sarı, kahverengi, bordo, yeşil, siyah — renginizi sipariş verirken belirtin", "Not": "Şamdan ürüne dahil değildir. El yapımıdır; her mum küçük farklılıklar taşır." } },
