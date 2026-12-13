@@ -1,6 +1,6 @@
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
-  const money = (n) => n.toLocaleString("tr-TR") + " " + AYARLAR.paraBirimi;
+  const money = (n) => n == null ? "Fiyat yakında" : n.toLocaleString("tr-TR") + " " + AYARLAR.paraBirimi;
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const AYLAR = ["Oca", "Şub", "Mar", "Nis", "May", "Haz", "Tem", "Ağu", "Eyl", "Eki", "Kas", "Ara"];
   const GUNLER = ["Pazar", "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi"];
@@ -29,21 +29,17 @@
     m.addEventListener("click", (e) => { if (e.target === m || e.target.closest("[data-close]")) closeModals(); });
   });
 
-  // ---------- Ürün kartı ----------
+  // ---------- Ürün kartı ("neredeyse yok" arayüz: görsel, başlık, fiyat) ----------
+  // Sepete ekleme, karta tıklayınca açılan ürün penceresinden yapılır.
   function productCard(p) {
     const out = p.stok <= 0;
-    const tag = out ? `<span class="tag out">Tükendi</span>` : p.stok <= 3 ? `<span class="tag">Son ${p.stok} adet</span>` : "";
-    const btn = HAZIRLIK
-      ? `<span class="more-link">İncele →</span>`
-      : `<button class="btn btn-primary add-btn" data-add="${p.id}" ${out ? "disabled" : ""}>${out ? "Tükendi" : "Sepete ekle"}</button>`;
+    const tag = out ? `<span class="tag out">Tükendi</span>` : "";
     return `
       <article class="product" data-open="${p.id}" tabindex="0" aria-label="${esc(fullName(p))}">
         <div class="product-img">${p.gorsel ? `<img src="${esc(p.gorsel)}" alt="${esc(fullName(p))}" loading="lazy">` : ""}${tag}</div>
         <div class="product-body">
-          <span class="product-type">${esc(p.tur)}</span>
-          <h3 class="product-name">${esc(p.isim || p.tur)}</h3>
-          <p class="product-desc">${esc(p.ozet)}</p>
-          <div class="product-foot"><span class="price">${money(p.fiyat)}</span>${btn}</div>
+          <h3 class="product-name"><span>${esc(p.isim ? p.isim + (p.tur.endsWith("Seti") ? " Seti" : "") : p.tur)}</span></h3>
+          <span class="price">${money(p.fiyat)}</span>
         </div>
       </article>`;
   }
@@ -55,9 +51,12 @@
     if (!p) return;
     const out = p.stok <= 0;
     $("#pmImage").style.backgroundImage = p.gorsel ? `url("${p.gorsel}")` : "";
+    // Birden çok fotoğrafı olan ürünlerde (setler) küçük resimlerle geçiş
+    $("#pmImage").innerHTML = p.galeri ? `<div class="pm-thumbs">${p.galeri.map((g, i) =>
+      `<button type="button" class="pm-thumb ${i === 0 ? "active" : ""}" data-img="${esc(g)}" style="background-image:url('${esc(g)}')" aria-label="Fotoğraf ${i + 1}"></button>`).join("")}</div>` : "";
     $("#pmCat").textContent = p.kategori;
     $("#pmTitle").textContent = fullName(p);
-    $("#pmPrice").textContent = money(p.fiyat);
+    $("#pmPrice").innerHTML = `${money(p.fiyat)} <span class="pm-stock ${out ? "out" : ""}">${out ? "Tükendi" : "Stokta var"}</span>`;
     $("#pmStory").textContent = p.hikaye || p.ozet || "";
     $("#pmSpecs").innerHTML = Object.entries(p.icerik || {}).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     $("#pmSpecs").hidden = !p.icerik;
@@ -66,6 +65,13 @@
       : `<button class="btn btn-primary btn-block" data-add="${p.id}" ${out ? "disabled" : ""}>${out ? "Tükendi" : "Sepete ekle"}</button>`;
     openModal(pm);
   }
+
+  $("#pmImage").addEventListener("click", (e) => {
+    const t = e.target.closest("[data-img]");
+    if (!t) return;
+    $("#pmImage").style.backgroundImage = `url("${t.dataset.img}")`;
+    $("#pmImage").querySelectorAll(".pm-thumb").forEach((b) => b.classList.toggle("active", b === t));
+  });
 
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
@@ -81,7 +87,7 @@
   // ---------- Koleksiyon kartları ----------
   $("#catRow").innerHTML = KATEGORILER.map((k) => `
     <button class="cat-card" data-cat-go="${esc(k.ad)}">
-      <img src="${esc(k.gorsel)}" alt="" loading="lazy">
+      ${k.gorsel ? `<img src="${esc(k.gorsel)}" alt="" loading="lazy">` : `<span class="cat-empty">Çok yakında</span>`}
       <div class="cat-foot"><span>${esc(k.kisa || k.ad)}</span><span class="round-arrow">→</span></div>
     </button>`).join("");
 
@@ -173,6 +179,30 @@
       : `<p class="empty">Şu an planlanmış workshop yok. Yenilerinden haberdar olmak için bültene abone olun.</p>`;
     $("#pastList").innerHTML = past.map((w) => workshopCard(w, true)).join("");
     $(".past").hidden = past.length === 0;
+    renderNextWorkshop(upcoming[0]);
+  }
+
+  // Bento'daki "Sıradaki workshop" kutusu
+  function renderNextWorkshop(w) {
+    if (!w) {
+      $("#nextWorkshop").innerHTML = `
+        <div>
+          <p class="eyebrow">Sıradaki workshop</p>
+          <h3>Yeni tarihler çok yakında</h3>
+          <p class="next-meta">Takvim açıldığında ilk siz haberdar olun.</p>
+          <a href="#newsletter" class="next-link">Bültene abone ol →</a>
+        </div>`;
+      return;
+    }
+    const d = parseDate(w.tarih);
+    $("#nextWorkshop").innerHTML = `
+      <div class="next-date"><span class="day">${d.getDate()}</span><span class="month">${AYLAR[d.getMonth()]}</span></div>
+      <div>
+        <p class="eyebrow">Sıradaki workshop</p>
+        <h3>${esc(w.ad)}</h3>
+        <p class="next-meta">${GUNLER[d.getDay()]}, ${esc(w.saat)} · ${esc(w.sure)}</p>
+        <a href="#workshopList" class="next-link">Detaylar ve kayıt →</a>
+      </div>`;
   }
 
   // ---------- Workshop kaydı ----------
@@ -219,6 +249,7 @@
   function addToCart(id) {
     if (HAZIRLIK) return;
     const p = product(id);
+    if (p.fiyat == null) { toast("Bu ürünün fiyatı yakında belli olacak"); return; }
     const cur = cart[id] || 0;
     if (cur >= p.stok) { toast("Stokta bu kadar ürün yok"); return; }
     cart[id] = cur + 1;
@@ -301,6 +332,8 @@
 
   const ig = `https://instagram.com/${encodeURIComponent(AYARLAR.instagram)}`;
   $("#igHeader").href = ig;
+  document.querySelectorAll("[data-ig]").forEach((a) => { a.href = ig; });
+  $("#igHandle").textContent = "@" + AYARLAR.instagram;
   $("#footerAddress").textContent = AYARLAR.adres;
   $("#footerHours").textContent = AYARLAR.calismaSaatleri;
   $("#footerCats").innerHTML = KATEGORILER.map((k) => `<li><a href="#magaza" data-cat-link="${esc(k.ad)}">${esc(k.ad)}</a></li>`).join("");
@@ -318,4 +351,21 @@
   renderProducts();
   renderWorkshops();
   renderCart();
+
+  // ---------- Amaçlı hareket: bölümler görünür olunca içerik süzülerek gelir ----------
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll(":scope > .reveal").forEach((el) => el.classList.add("is-visible"));
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0, rootMargin: "0px 0px -12% 0px" }); // uzun bölümlerde de tetiklensin diye oran değil kenar payı
+
+    document.querySelectorAll("main section").forEach((section) => {
+      [...section.children].forEach((el) => el.classList.add("reveal"));
+      io.observe(section);
+    });
+  }
 })();

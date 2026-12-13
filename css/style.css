@@ -22,13 +22,16 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+body { font-family: var(--sans); font-size: clamp(1rem, .96rem + .2vw, 1.0625rem); background: var(--bg); color: var(--ink); line-height: 1.6; -webkit-font-smoothing: antialiased; }
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 button { font: inherit; cursor: pointer; color: inherit; }
+
+/* Akıcı tipografi: başlıklar ekran genişliğiyle birlikte yumuşakça ölçeklenir */
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.005em; }
+h1 { font-size: clamp(2.6rem, 5.5vw, 4.5rem); }
 h2 { font-size: clamp(2.1rem, 4vw, 3rem); }
-h3 { font-size: 1.6rem; }
+h3 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); }
 
 .container { width: min(1200px, 92%); margin: 0 auto; }
 .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 600; color: var(--accent); margin-bottom: .9rem; display: flex; align-items: center; gap: .7rem; }
@@ -79,9 +82,11 @@ h3 { font-size: 1.6rem; }
 .hero { padding: clamp(2.5rem, 5vw, 4.5rem) 0 clamp(3rem, 6vw, 5rem); }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero-mark { width: min(470px, 100%); margin: .4rem 0 1.6rem -6px; }
-.hero h1 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem; }
+/* Kinetik başlık: üzerine gelince harfler hafifçe açılır, renk bordoya döner */
+.hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.8rem); font-weight: 500; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 1rem; transition: letter-spacing .5s ease, color .5s ease; }
+.hero h1:hover { letter-spacing: calc(.06em + 2px); color: var(--accent); }
 .hero h1 em { color: var(--accent); }
-.lead { font-size: 1.05rem; color: var(--text); max-width: 31rem; margin-bottom: 2rem; }
+.lead { font-size: clamp(1rem, .95rem + .35vw, 1.15rem); color: var(--text); max-width: 31rem; margin-bottom: 2rem; }
 .hero-buttons { display: flex; gap: .8rem; flex-wrap: wrap; }
 .hero-facts { list-style: none; display: flex; gap: 2.2rem; margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
 .hero-facts strong { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--accent); line-height: 1.1; }
@@ -102,6 +107,10 @@ h3 { font-size: 1.6rem; }
 .mini-icon { width: 36px; height: 36px; border-radius: 50%; background: var(--accent-pale); color: var(--accent); display: grid; place-items: center; flex-shrink: 0; }
 .mini-feature strong { display: block; font-size: .85rem; font-weight: 600; }
 .mini-feature small { font-size: .75rem; color: var(--muted); }
+
+/* Amaçlı hareket: bölüm içerikleri görünür olunca aşağıdan süzülerek gelir (main.js) */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
 
 /* Sections */
 .section { padding: clamp(3.5rem, 7vw, 6rem) 0; }
@@ -130,25 +139,21 @@ h3 { font-size: 1.6rem; }
 
 /* Ürün kartları */
 .pick-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }
-.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1.4rem; }
-.product { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); overflow: hidden; display: flex; flex-direction: column; transition: box-shadow .25s, transform .25s; cursor: pointer; }
-.product:hover { box-shadow: var(--shadow); transform: translateY(-4px); }
-.product-img { aspect-ratio: 1 / 1.05; position: relative; overflow: hidden; background: var(--bg-alt); }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2.4rem 1.4rem; }
+/* "Neredeyse yok" arayüz: çerçeve ve gölge yok; yalnızca görsel, başlık ve fiyat */
+.product { display: flex; flex-direction: column; cursor: pointer; outline: none; }
+.product-img { aspect-ratio: 1 / 1.05; position: relative; overflow: hidden; border-radius: var(--radius-sm); background: var(--bg-alt); }
 .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
-.product:hover .product-img img { transform: scale(1.05); }
+.product:hover .product-img img, .product:focus-visible .product-img img { transform: scale(1.03); }
 .tag { position: absolute; top: .7rem; left: .7rem; background: rgba(255,252,244,.92); font-size: .68rem; font-weight: 600; padding: .25rem .6rem; border-radius: 999px; letter-spacing: .04em; }
 .tag.out { background: var(--ink); color: var(--bg); }
-.product-body { padding: .95rem 1rem 1.05rem; display: flex; flex-direction: column; gap: .2rem; flex: 1; }
-.product-type { font-size: .7rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-.product-name { font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.15; }
-.product-desc { font-size: .84rem; color: var(--muted); flex: 1; }
-.product-foot { display: flex; justify-content: space-between; align-items: center; margin-top: .7rem; gap: .5rem; }
-.price { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
-.add-btn { padding: .45rem .95rem; font-size: .8rem; }
-.pick-row .product-desc, .pick-row .add-btn { display: none; }
-.pick-row .product-name { font-size: 1.15rem; }
-.pick-row .price { font-size: 1.15rem; }
-.more-link { font-size: .78rem; color: var(--accent); font-weight: 500; }
+.product-body { padding: .9rem .1rem 0; display: flex; flex-direction: column; gap: .3rem; }
+.product-name { font-family: var(--serif); font-size: clamp(1.15rem, 1rem + .5vw, 1.3rem); font-weight: 600; line-height: 1.2; }
+/* Başlığın altına soldan sağa açılan ince çizgi */
+.product-name span { background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px; padding-bottom: 2px; transition: background-size .45s ease; }
+.product:hover .product-name span, .product:focus-visible .product-name span { background-size: 100% 1px; }
+.price { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; }
+.product .price { color: var(--text); font-size: 1.1rem; }
 
 /* Filtreler */
 .filters { display: flex; flex-wrap: wrap; gap: .45rem; }
@@ -189,6 +194,26 @@ h3 { font-size: 1.6rem; }
 .seats { font-size: .75rem; font-weight: 500; padding: .2rem .6rem; border-radius: 999px; background: var(--bg-alt); color: var(--text); border: 1px solid var(--line); }
 .seats.low { background: var(--accent-pale); border-color: transparent; color: var(--accent-dark); }
 .seats.full { color: var(--muted); }
+/* Workshop bento: modüler kutular */
+.ws-bento { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: auto 1fr; gap: 1rem; margin-bottom: 2.4rem; }
+.bento-tile { border-radius: var(--radius); padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--card); margin: 0; }
+.bento-photo { grid-row: 1 / span 2; position: relative; overflow: hidden; padding: 0; min-height: 380px; }
+.bento-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transition: transform .8s ease; }
+.bento-photo:hover img { transform: scale(1.03); }
+.bento-photo figcaption { position: absolute; left: 1rem; bottom: 1rem; background: rgba(255,252,244,.92); backdrop-filter: blur(8px); padding: .35rem .85rem; border-radius: 999px; font-size: .75rem; letter-spacing: .06em; }
+.bento-next { background: var(--accent); color: var(--bg); display: flex; gap: 1.4rem; align-items: center; }
+.bento-next .eyebrow { color: var(--accent-pale); margin-bottom: .5rem; }
+.bento-next h3 { margin-bottom: .35rem; }
+.next-date { flex-shrink: 0; width: 86px; aspect-ratio: 1; border: 1px solid rgba(255,248,229,.4); border-radius: var(--radius-sm); display: grid; place-content: center; text-align: center; }
+.next-date .day { font-family: var(--serif); font-size: 2.4rem; font-weight: 600; line-height: 1; }
+.next-date .month { font-size: .7rem; text-transform: uppercase; letter-spacing: .16em; margin-top: .25rem; }
+.next-meta { font-size: .85rem; color: var(--accent-pale); margin-bottom: .6rem; }
+.next-link { font-size: .85rem; font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.bento-about h3 { margin-bottom: .6rem; }
+.bento-about p:not(.eyebrow) { color: var(--text); font-size: .95rem; }
+.bento-facts { list-style: none; display: flex; flex-wrap: wrap; gap: .45rem; margin-top: 1.1rem; }
+.bento-facts li { font-size: .78rem; padding: .3rem .8rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); }
+
 .past { margin-top: 2rem; }
 .past summary { cursor: pointer; color: var(--muted); font-weight: 500; margin-bottom: 1rem; }
 .past .workshop { opacity: .55; }
@@ -217,6 +242,14 @@ h3 { font-size: 1.6rem; }
 
 input, textarea { font: inherit; width: 100%; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); transition: border-color .2s; }
 input:focus, textarea:focus { outline: none; border-color: var(--accent); }
+
+/* Sosyal kanıt: Instagram yer tutucu ızgarası */
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.5rem, 1.5vw, 1rem); }
+.ig-tile { position: relative; aspect-ratio: 1; border-radius: var(--radius-sm); overflow: hidden; background: var(--bg-alt); }
+.ig-tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.ig-icon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--bg); background: rgba(42, 15, 13, .35); opacity: 0; transition: opacity .35s ease; }
+.ig-tile:hover img, .ig-tile:focus-visible img { transform: scale(1.03); }
+.ig-tile:hover .ig-icon, .ig-tile:focus-visible .ig-icon { opacity: 1; }
 
 /* Footer */
 .site-footer { background: var(--dark); color: #d9c2b8; padding-top: clamp(3rem, 6vw, 4.5rem); }
@@ -264,6 +297,10 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 
 .product-box { width: min(900px, 100%); display: grid; grid-template-columns: 1fr 1fr; }
 .pm-image { min-height: 420px; background-size: cover; background-position: center; background-color: var(--bg-alt); }
+.pm-image { position: relative; transition: background-image .3s; }
+.pm-thumbs { position: absolute; left: .8rem; right: .8rem; bottom: .8rem; display: flex; gap: .45rem; }
+.pm-thumb { width: 54px; height: 54px; border-radius: 10px; border: 2px solid rgba(255,252,244,.7); background-size: cover; background-position: center; opacity: .75; transition: opacity .2s, border-color .2s; }
+.pm-thumb:hover, .pm-thumb.active { opacity: 1; border-color: var(--bg); }
 .pm-body { padding: 2.2rem 2rem 2rem; display: flex; flex-direction: column; }
 .pm-body h3 { font-size: 2.1rem; margin-bottom: .4rem; }
 .pm-price { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--accent); margin-bottom: 1.1rem; }
@@ -295,6 +332,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .perks { grid-template-columns: repeat(2, 1fr); }
   .perks li:nth-child(3) { border-left: none; }
   .perks li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .ws-bento { grid-template-columns: 1fr; }
+  .bento-photo { grid-row: auto; min-height: 260px; }
   .story-text { justify-self: start; max-width: none; }
   .story-photo { min-height: 300px; order: -1; }
   .form-msg { grid-column: 1; }
@@ -306,9 +345,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .pick-row { grid-template-columns: repeat(2, 1fr); }
   .pick-row .product:nth-child(n+4) { display: flex; }
   .pick-row .product:nth-child(n+5) { display: none; }
-  .product-grid { grid-template-columns: repeat(2, 1fr); gap: .8rem; }
-  .product-desc { display: none; }
-  .product-foot { flex-direction: column; align-items: flex-start; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem .8rem; }
   .float-top img { width: 48px; height: 48px; }
   .float-bottom { display: none; }
   .hero-facts { gap: 1.4rem; }
@@ -326,4 +363,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; }
 }
+.pm-stock { display: inline-block; vertical-align: middle; margin-left: .6rem; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .65rem; border-radius: 999px; background: var(--accent-pale); color: var(--accent-dark); }
+.pm-stock.out { background: var(--bg-alt); color: var(--muted); }
+.cat-empty { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--bg-alt); color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.05rem; }
