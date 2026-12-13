@@ -227,8 +227,8 @@ h3 { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.6rem); }
 .story-text h2 { margin-bottom: 1.3rem; }
 .story-text p { color: var(--text); margin-bottom: 1rem; }
 .story-text .btn { margin-top: 1rem; }
-.story-photo { background: var(--bg-alt) url("../images/atolye/atolye-1.jpg") no-repeat; /* Yükseklik bazlı ölçek: sadece atölye kısmı (bilgisayar ve masa dışarıda) görünür */
-  background-size: auto 246%; background-position: 68% 14.7%; min-height: 380px; }
+.story-photo { background: var(--dark) url("../images/atolye/is-hani.jpg") no-repeat; /* Gülhane İş Hanı, gece */
+  background-size: cover; background-position: 50% 22%; min-height: 380px; }
 
 /* Bülten */
 .newsletter-band { background: var(--accent-pale); padding: clamp(2.5rem, 5vw, 3.5rem) 0; }
@@ -335,7 +335,7 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .ws-bento { grid-template-columns: 1fr; }
   .bento-photo { grid-row: auto; min-height: 260px; }
   .story-text { justify-self: start; max-width: none; }
-  .story-photo { min-height: 300px; order: -1; }
+  .story-photo { min-height: 440px; order: -1; }
   .form-msg { grid-column: 1; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .product-box { grid-template-columns: 1fr; }
