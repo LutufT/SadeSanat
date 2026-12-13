@@ -374,3 +374,26 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .pm-stock { display: inline-block; vertical-align: middle; margin-left: .6rem; font-family: var(--sans); font-size: .72rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: .25rem .65rem; border-radius: 999px; background: var(--accent-pale); color: var(--accent-dark); }
 .pm-stock.out { background: var(--bg-alt); color: var(--muted); }
 .cat-empty { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 10px; background: var(--bg-alt); color: var(--muted); font-family: var(--serif); font-style: italic; font-size: 1.05rem; }
+
+/* ---------- Modernleştirme (2026-12) ---------- */
+/* Ürün kartı: üstüne gelince ikinci fotoğraf, tür etiketi, renk noktaları */
+.product-img .alt-img { position: absolute; inset: 0; opacity: 0; transition: opacity .5s ease, transform .6s ease; }
+.product.has-alt:hover .product-img .alt-img, .product.has-alt:focus-visible .product-img .alt-img { opacity: 1; }
+.product-type { display: block; font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted, #8a8178); margin-bottom: .25rem; }
+.product-meta { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-top: .2rem; }
+.swatches { display: inline-flex; gap: 4px; }
+.swatches i { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); display: block; }
+.tag { text-transform: uppercase; letter-spacing: .1em; font-size: .62rem; }
+
+/* Dönen duyuru şeridi */
+.notice-bar .notice-text { display: inline-block; transition: opacity .4s ease; }
+.notice-bar .notice-text.fade { opacity: 0; }
+
+/* Kayan yazı bandı */
+.marquee { overflow: hidden; border-block: 1px solid var(--line); padding: 1.1rem 0; background: var(--bg); }
+.marquee-track { display: flex; width: max-content; animation: marquee 38s linear infinite; }
+.marquee-track span { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 1rem + 1.2vw, 2rem); white-space: nowrap; padding-right: 2.2rem; color: var(--ink); }
+.marquee-track span::after { content: "✦"; font-style: normal; font-size: .6em; color: var(--accent); margin-left: 2.2rem; vertical-align: middle; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+

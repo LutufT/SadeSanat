@@ -31,15 +31,28 @@
 
   // ---------- Ürün kartı ("neredeyse yok" arayüz: görsel, başlık, fiyat) ----------
   // Sepete ekleme, karta tıklayınca açılan ürün penceresinden yapılır.
+  // Renk adı → nokta rengi (çok renkli ürünlerde kartta küçük renk noktaları)
+  const RENK = { "beyaz": "#f4f1ea", "krem": "#efe6d2", "sarı": "#d9a72b", "bordo": "#7a1424", "yeşil": "#2f5a3a", "adaçayı": "#9fae98",
+    "adaçayı yeşili": "#9fae98", "zeytin yeşili": "#5c6a32", "kahverengi": "#6b4329", "siyah": "#1d1b1a" };
+  const renkler = (p) => {
+    const r = p.icerik && p.icerik["Renkler"];
+    if (!r) return [];
+    return r.split("—")[0].split(/,|;/).map((x) => x.trim().toLocaleLowerCase("tr-TR")).filter((x) => RENK[x]);
+  };
+  const YENI = new Set(["Kalıp Mumlar", "Şamdan Mumlar"]);
+
   function productCard(p) {
     const out = p.stok <= 0;
-    const tag = out ? `<span class="tag out">Tükendi</span>` : "";
+    const tag = out ? `<span class="tag out">Tükendi</span>` : (YENI.has(p.kategori) ? `<span class="tag">Yeni</span>` : "");
+    const ikinci = p.galeri && p.galeri[1] ? `<img class="alt-img" src="${esc(p.galeri[1])}" alt="" loading="lazy">` : "";
+    const dots = renkler(p);
     return `
-      <article class="product" data-open="${p.id}" tabindex="0" aria-label="${esc(fullName(p))}">
-        <div class="product-img">${p.gorsel ? `<img src="${esc(p.gorsel)}" alt="${esc(fullName(p))}" loading="lazy">` : ""}${tag}</div>
+      <article class="product ${ikinci ? "has-alt" : ""}" data-open="${p.id}" tabindex="0" aria-label="${esc(fullName(p))}">
+        <div class="product-img">${p.gorsel ? `<img src="${esc(p.gorsel)}" alt="${esc(fullName(p))}" loading="lazy">` : ""}${ikinci}${tag}</div>
         <div class="product-body">
+          <span class="product-type">${esc(p.tur)}</span>
           <h3 class="product-name"><span>${esc(p.isim ? p.isim + (p.tur.endsWith("Seti") ? " Seti" : "") : p.tur)}</span></h3>
-          <span class="price">${money(p.fiyat)}</span>
+          <div class="product-meta"><span class="price">${money(p.fiyat)}</span>${dots.length > 1 ? `<span class="swatches" aria-label="${dots.length} renk">${dots.map((d) => `<i style="background:${RENK[d]}"></i>`).join("")}</span>` : ""}</div>
         </div>
       </article>`;
   }
@@ -324,7 +337,15 @@
   if (HAZIRLIK) {
     const bar = document.createElement("div");
     bar.className = "notice-bar";
-    bar.textContent = AYARLAR.hazirlikMetni;
+    // Dönen duyuru şeridi: mesajlar sırayla yumuşakça değişir
+    const mesajlar = [AYARLAR.hazirlikMetni, "Her parça Ulus / Ankara'daki atölyemizde elle üretilir", "Siparişler WhatsApp üzerinden kolayca alınır", "Hediye için özenle paketlenir"];
+    bar.innerHTML = `<span class="notice-text">${esc(mesajlar[0])}</span>`;
+    let mi = 0;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
+      const t = bar.querySelector(".notice-text");
+      t.classList.add("fade");
+      setTimeout(() => { mi = (mi + 1) % mesajlar.length; t.textContent = mesajlar[mi]; t.classList.remove("fade"); }, 400);
+    }, 4500);
     document.body.prepend(bar);
     $("#cartOpen").hidden = true;
     cart = {}; save();
