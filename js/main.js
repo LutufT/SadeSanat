@@ -39,7 +39,7 @@
     if (!r) return [];
     return r.split("—")[0].split(/,|;/).map((x) => x.trim().toLocaleLowerCase("tr-TR")).filter((x) => RENK[x]);
   };
-  const YENI = new Set(["Kalıp Mumlar", "Şamdan Mumlar"]);
+  const YENI = new Set(["Masa Takvimleri", "Kalıp Mumlar", "Şamdan Mumlar"]);
 
   function productCard(p) {
     const out = p.stok <= 0;
