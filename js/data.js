@@ -30,6 +30,7 @@ const KATEGORILER = [
   { ad: "Mücellit Defterler", kisa: "Mücellit Defterler", gorsel: "images/urunler/defter/defter-hardal-aycicekleri-k1.jpg" },
   { ad: "Çini",               kisa: "Çini",          gorsel: "images/urunler/cini/cini-mavi-hatai-tabak-k2.jpg" },
   { ad: "Masa Takvimleri",    kisa: "Masa Takvimleri", gorsel: "images/urunler/takvim/takvim-van-gogh-monet-k1.jpg" },
+  { ad: "Duvar Takvimleri",   kisa: "Duvar Takvimleri", gorsel: "images/urunler/takvim/duvar-takvimi-dort-mevsim-k1.jpg" },
 ];
 
 // Ana sayfadaki "Öne çıkan koleksiyon" bandı
@@ -318,6 +319,12 @@ const URUNLER = [
     ozet: "Özel siparişlerden seçilen sevilen modeller; çiçekli ahşap standıyla.",
     hikaye: "Şimdiye kadar özel siparişle yaptığımız en sevilen sayfalardan bir araya gelen bir seri: karlı ağaç, çiçekler, nilüferler, deniz, yeşil tepeler ve atlıkarınca. Dilerseniz ayları kendiniz seçip kendi takviminizi oluşturabilirsiniz.",
     icerik: { "Ölçü": "22 × 11 cm, dokulu kâğıt", "Stand": "El yapımı ahşap stand ile gönderilir", "Not": "Tamamı el boyamasıdır; her takvim tek tek yapılır, küçük farklılıklar taşır.", "Kişiye özel": "Ayların resimlerini birlikte seçebiliriz — WhatsApp'tan yazın." } },
+  { id: "w1", kategori: "Duvar Takvimleri", tur: "Duvar Takvimi", isim: "Dört Mevsim", fiyat: null, stok: 1,
+    gorsel: "images/urunler/takvim/duvar-takvimi-dort-mevsim-k1.jpg",
+    galeri: ["images/urunler/takvim/duvar-takvimi-dort-mevsim-k1.jpg", "images/urunler/takvim/duvar-takvimi-dort-mevsim-k2.jpg", "images/urunler/takvim/duvar-takvimi-dort-mevsim-k3.jpg"],
+    ozet: "Her ay ayrı bir el boyaması; duvara asılır ya da ahşap ayağıyla masada durur.",
+    hikaye: "On iki ayın her biri için ayrı bir resim: karlı bir ağaç, yuvasındaki kuşlar, papatyalı bir tepe, plajda şemsiyeler, mavi kapılı bir avlu, sonbahar yaprakları ve yılbaşına atlıkarınca. Duvara asabilir ya da ahşap ayağına takıp masanıza koyabilirsiniz.",
+    icerik: { "Kullanım": "Duvara asılabilir ya da ahşap ayağıyla masada durur", "Not": "Tamamı el boyamasıdır; her takvim tek tek yapılır, küçük farklılıklar taşır." } },
   { id: "c1", kategori: "Çini", tur: "Çini", isim: "Rumi Motifli Vazo", fiyat: null, stok: 1,
     gorsel: "images/urunler/cini/cini-rumi-motifli-vazo-k1.jpg",
     galeri: ["images/urunler/cini/cini-rumi-motifli-vazo-k1.jpg", "images/urunler/cini/cini-rumi-motifli-vazo-k2.jpg", "images/urunler/cini/cini-rumi-motifli-vazo-k3.jpg"],
