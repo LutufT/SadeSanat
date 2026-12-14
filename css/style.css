@@ -307,6 +307,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .pm-thumbs { position: absolute; left: .8rem; right: .8rem; bottom: .8rem; display: flex; gap: .45rem; }
 .pm-thumb { width: 54px; height: 54px; border-radius: 10px; border: 2px solid rgba(255,252,244,.7); background-size: cover; background-position: center; opacity: .75; transition: opacity .2s, border-color .2s; }
 .pm-thumb:hover, .pm-thumb.active { opacity: 1; border-color: var(--bg); }
+.pm-thumbs { flex-wrap: wrap; }
+.pm-thumbs:has(.pm-thumb:nth-child(7)) { gap: .3rem; }
+.pm-thumbs:has(.pm-thumb:nth-child(7)) .pm-thumb { width: 40px; height: 40px; border-radius: 8px; }
 .pm-body { padding: 2.2rem 2rem 2rem; display: flex; flex-direction: column; }
 .pm-body h3 { font-size: 2.1rem; margin-bottom: .4rem; }
 .pm-price { font-family: var(--serif); font-size: 1.6rem; font-weight: 600; color: var(--accent); margin-bottom: 1.1rem; }
