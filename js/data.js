@@ -11,7 +11,7 @@ const AYARLAR = {
   eposta: "merhaba@sadesanat.com",
   instagram: "sadesanatolyesi",
   adres: "Gülhane İş Hanı No: 62/40 Kat: 3, Anafartalar Cad., Ulus / Ankara",
-  calismaSaatleri: "Salı – Pazar, 11:00 – 19:00",
+  calismaSaatleri: "Pazartesi – Cumartesi, 10:00 – 18:00",
   paraBirimi: "₺",
 
   // true iken: üstte "hazırlanıyor" şeridi çıkar, sipariş ve kayıt
